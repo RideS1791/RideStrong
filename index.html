@@ -431,6 +431,24 @@ input,select,textarea{background:#fff!important;color:var(--ink)!important;borde
 .tag{background:#fff!important;color:#e8304a!important;border:1px solid #f1d5da;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .go-hero .go,.gobtn,#heroBtn{box-shadow:0 10px 24px rgba(255,59,92,.25)!important}
 .seg{background:#efeff3!important;border-color:transparent!important}.seg button{background:transparent!important;color:#6b6e7b!important}.seg button.active{background:#fff!important;color:#15161c!important;box-shadow:0 1px 4px rgba(0,0,0,.1)!important}
+
+/* Design guidelines pass */
+:focus-visible{outline:3px solid var(--lime)!important;outline-offset:2px}
+button:focus:not(:focus-visible){outline:none}
+.ex-card .x,.ex-head .x,.ex-tools .x{min-width:44px!important;min-height:44px!important}
+.set .tick,.set .play{min-width:48px!important;min-height:44px!important}
+.addset{min-height:44px!important}
+.ex-card h3,.ex-card .ex-name,.row h3{min-height:44px;display:flex;align-items:center}
+.eyebrow,.blocklbl,.pill,.tag,.lbl,.set.hdr span,.day .dn,.day b,.tx small,.g-load small{font-size:12px!important}
+.day b,small{font-size:max(12px,1em)}
+h1,h2,h3{text-wrap:balance}
+.modal,.sheet,#lifeSheet,.modal .sheet{overscroll-behavior:contain}
+html{-webkit-tap-highlight-color:transparent}
+button:active,[role="button"]:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+b[onclick]{display:inline-flex;align-items:center;min-height:44px}
+.g-load,.g-load button{min-height:44px}
+select{min-height:44px;font-size:16px}
 </style>
 </head>
 <body>
@@ -571,7 +589,7 @@ input,select,textarea{background:#fff!important;color:var(--ink)!important;borde
 </div></div>
 <div class="modal" id="setupModal"><div class="sheet"><div id="setupBody"></div></div></div>
 <div class="modal" id="summaryModal"><div class="sheet"><div id="summaryBody"></div></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ============ EXERCISE PROGRAMMING ============ */

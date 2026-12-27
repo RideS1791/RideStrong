@@ -507,3 +507,18 @@ window.renderHome=renderHome=function(){_rh3();const el=document.getElementById(
 const st=document.createElement("style");st.textContent="#mnCard{margin:4px 0 14px}.mnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mntile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fff;border:1px solid #ececf0;border-radius:18px;padding:10px;text-align:left;box-shadow:var(--shadow);font-family:inherit;color:var(--ink);touch-action:manipulation;min-height:150px}.mntile img{width:100%;height:84px;object-fit:contain;background:#fff;border-radius:12px}.mntile b{font-size:16px;display:block}.mntile small{color:var(--muted);font-size:13px}.mntile.on{border:2px solid var(--lime)}";document.head.appendChild(st);
 try{renderHome()}catch(e){}
 })();
+
+/* ---------- accessibility layer ---------- */
+(function(){
+const LBL={"×":"Close","✕":"Close","‹":"Back","‹ List":"Exercise list","›":"Next","↑":"Move up","↓":"Move down","+":"Add","−":"Less","-":"Less","▶":"Start timer","✓":"Done"};
+function fix(root){if(!root||!root.querySelectorAll)return;
+ root.querySelectorAll('button:not([aria-label])').forEach(b=>{const t=b.textContent.trim();if(LBL[t])b.setAttribute("aria-label",LBL[t]);else if(!t&&b.querySelector("svg"))b.setAttribute("aria-label",b.title||(b.closest("header")?"Settings":"Button"))});
+ root.querySelectorAll('[onclick]:not(button):not(a):not(input):not([role])').forEach(e=>{e.setAttribute("role","button");e.tabIndex=0});
+ root.querySelectorAll('img:not([alt])').forEach(i=>i.alt="");
+ root.querySelectorAll('img:not([decoding])').forEach(i=>{i.decoding="async";if(!i.closest(".g-media,.go-hero"))i.loading="lazy"});
+ root.querySelectorAll('svg.ico:not([aria-hidden]),svg.ei:not([aria-hidden])').forEach(v=>v.setAttribute("aria-hidden","true"));
+ root.querySelectorAll('input[type=number]:not([inputmode])').forEach(i=>{i.inputMode="decimal";i.autocomplete="off"})}
+document.addEventListener("keydown",e=>{const t=e.target;if((e.key==="Enter"||e.key===" ")&&t&&t.getAttribute&&t.getAttribute("role")==="button"&&t.tagName!=="BUTTON"){e.preventDefault();t.click()}});
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){fix(n);if(n.parentElement)fix(n.parentElement)}}))).observe(document.body,{childList:true,subtree:true});
+fix(document.body);
+})();
