@@ -494,3 +494,16 @@ const _rt4=renderTrain;window.renderTrain=renderTrain=function(){_rt4();const on
 
 /* ---------- one time switch to the simple setup ---------- */
 (function(){if(settings.simple1)return;if(settings.profile&&settings.profile.mods)Object.assign(settings.profile.mods,{water:false,steps:false,meals:false,mind:false,tips:false,body:false});settings.simple1=true;saveSet();try{renderHome()}catch(e){}})();
+
+/* ---------- Morning 15 and Night 15 on Today ---------- */
+(function(){
+function doneToday(w){const t=new Date().toDateString();return sessions.some(s=>!s.legacy&&s.src===w&&new Date(s.date).toDateString()===t)}
+const _rh3=renderHome;
+window.renderHome=renderHome=function(){_rh3();const el=document.getElementById("lifeToday");if(!el)return;let c=document.getElementById("mnCard");if(c)c.remove();
+ const am=new Date().getHours()<14;
+ const tile=(w,t,sub,on)=>{const d=doneToday(w);return'<button class="mntile'+(on?" on":"")+'" onclick="startWorkout({wid:\''+w+'\'})"><img src="'+GIF(heroEx(w))+'" alt=""><div><b>'+t+'</b><small>'+(d?"Done today ✓":sub)+'</small></div></button>'};
+ const h='<div id="mnCard"><div class="section-head"><h2>Extra 15 minutes</h2></div><div class="mnrow">'+tile("w_morning","Morning 15","Wake up and burn",am)+tile("w_night","Night 15","Stretch before bed",!am)+'</div></div>';
+ const pc=document.getElementById("progCard");if(pc)pc.insertAdjacentHTML("afterend",h);else el.insertAdjacentHTML("afterbegin",h)};
+const st=document.createElement("style");st.textContent="#mnCard{margin:4px 0 14px}.mnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mntile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fff;border:1px solid #ececf0;border-radius:18px;padding:10px;text-align:left;box-shadow:var(--shadow);font-family:inherit;color:var(--ink);touch-action:manipulation;min-height:150px}.mntile img{width:100%;height:84px;object-fit:contain;background:#fff;border-radius:12px}.mntile b{font-size:16px;display:block}.mntile small{color:var(--muted);font-size:13px}.mntile.on{border:2px solid var(--lime)}";document.head.appendChild(st);
+try{renderHome()}catch(e){}
+})();
