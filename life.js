@@ -522,3 +522,43 @@ document.addEventListener("keydown",e=>{const t=e.target;if((e.key==="Enter"||e.
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){fix(n);if(n.parentElement)fix(n.parentElement)}}))).observe(document.body,{childList:true,subtree:true});
 fix(document.body);
 })();
+
+/* ---------- streak, weekly summary, workout calendar, reminders ---------- */
+(function(){
+const DMS=864e5;
+const done=()=>new Set(sessions.filter(s=>!s.legacy).map(s=>dayKey(s.date)));
+const planned=d=>(settings.days||[0,2,4]).includes(dow(d));
+function streakRule(){const ds=done();let d=new Date(),n=0;d.setHours(12,0,0,0);if(!ds.has(dayKey(d)))d=new Date(d.getTime()-DMS);
+ for(let i=0;i<400;i++){if(ds.has(dayKey(d)))n++;else if(planned(d))break;d=new Date(d.getTime()-DMS)}return n}
+function bestStreak(){const ds=done();if(!ds.size)return 0;const first=new Date(Math.min(...sessions.filter(s=>!s.legacy).map(s=>+new Date(s.date))));first.setHours(12,0,0,0);
+ let d=first,run=0,best=0;const end=new Date();end.setHours(12,0,0,0);while(d<=end){if(ds.has(dayKey(d))){run++;best=Math.max(best,run)}else if(planned(d)&&dayKey(d)!==dayKey(end))run=0;d=new Date(d.getTime()+DMS)}return best}
+window.streak=streak=streakRule;
+function weekStats(){const m=monday(new Date());const list=sessions.filter(s=>!s.legacy&&new Date(s.date)>=m);return{n:list.length,mins:Math.round(list.reduce((a,s)=>a+(s.durationSec||0),0)/60),days:new Set(list.map(s=>dayKey(s.date))).size}}
+/* Today streak chip */
+const _rh4=renderHome;window.renderHome=renderHome=function(){_rh4();const el=document.getElementById("lifeToday");if(!el)return;let c=document.getElementById("streakChip");if(c)c.remove();const n=streakRule(),w=weekStats();
+ el.insertAdjacentHTML("afterbegin",'<div id="streakChip" class="card"><div class="sc"><span class="scn">🔥 '+n+'</span><small>day streak</small></div><div class="sc"><span class="scn">'+w.n+'</span><small>workouts this week</small></div><div class="sc"><span class="scn">'+w.mins+'</span><small>minutes this week</small></div></div>')};
+/* Progress: weekly summary + calendar */
+let calM=null;
+function calHTML(){const now=new Date();if(!calM)calM=new Date(now.getFullYear(),now.getMonth(),1);const y=calM.getFullYear(),mo=calM.getMonth(),ds=done();
+ const first=new Date(y,mo,1),dim=new Date(y,mo+1,0).getDate(),lead=dow(first);let h='<div class="card" id="wkCal"><div class="row"><button class="calnav" aria-label="Previous month" onclick="L.calMove(-1)">‹</button><h3 style="margin:0">'+first.toLocaleDateString("en-GB",{month:"long",year:"numeric"})+'</h3><button class="calnav" aria-label="Next month" onclick="L.calMove(1)">›</button></div><div class="calg">'+DAYS.map(d=>'<span class="calh">'+d[0]+'</span>').join("");
+ for(let i=0;i<lead;i++)h+='<span></span>';
+ for(let d=1;d<=dim;d++){const dt=new Date(y,mo,d,12),k=dayKey(dt),has=ds.has(k),today=k===dayKey(now);h+='<button class="calc'+(has?" has":"")+(today?" today":"")+'" '+(has?'onclick="openDay(\''+k+'\')" aria-label="'+d+' '+first.toLocaleDateString("en-GB",{month:"long"})+', workout done"':'tabindex="-1" aria-hidden="true"')+'>'+d+'</button>'}
+ return h+'</div><p class="tiny" style="margin:8px 2px 0">Tap a highlighted day to see or delete what you did.</p></div>'}
+function sumHTML(){const w=weekStats();return'<div class="card" id="wkSum"><h3 style="margin:0 0 10px">This week</h3><div class="sumg"><div><b>'+w.n+'</b><small>Workouts</small></div><div><b>'+w.mins+'</b><small>Minutes</small></div><div><b>'+streakRule()+'</b><small>Day streak</small></div><div><b>'+bestStreak()+'</b><small>Best streak</small></div></div></div>'}
+function paintProg(){const st=document.getElementById("progStats");if(!st)return;["wkSum","wkCal"].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});st.insertAdjacentHTML("afterend",sumHTML()+calHTML())}
+const _rp=renderProgress;window.renderProgress=renderProgress=function(){_rp();paintProg()};
+function calMove(n){calM=new Date(calM.getFullYear(),calM.getMonth()+n,1);paintProg()}
+/* Calendar reminders */
+function pad(n){return String(n).padStart(2,"0")}
+function ics(){const r=settings.remind||{am:"07:00",pm:"21:00"};const t=new Date();t.setDate(t.getDate()+1);const ds=t.getFullYear()+pad(t.getMonth()+1)+pad(t.getDate());
+ const ev=(id,tm,title,desc)=>{const [h,m]=tm.split(":");return["BEGIN:VEVENT","UID:fitjoy-"+id+"@fitjoy","DTSTAMP:"+ds+"T000000","DTSTART:"+ds+"T"+pad(h)+pad(m)+"00","DURATION:PT15M","RRULE:FREQ=DAILY","SUMMARY:"+title,"DESCRIPTION:"+desc,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+title,"TRIGGER:PT0M","END:VALARM","END:VEVENT"].join("\r\n")};
+ return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//FitJoy//EN","CALSCALE:GREGORIAN",ev("am",r.am,"FitJoy Morning 15","Open FitJoy and tap Morning 15"),ev("pm",r.pm,"FitJoy Night 15","Open FitJoy and tap Night 15"),"END:VCALENDAR"].join("\r\n")}
+function remindGo(){const am=document.getElementById("remAm"),pm=document.getElementById("remPm");settings.remind={am:am?am.value||"07:00":"07:00",pm:pm?pm.value||"21:00":"21:00"};saveSet();
+ const url=URL.createObjectURL(new Blob([ics()],{type:"text/calendar"}));const a=document.createElement("a");a.href=url;a.download="FitJoy reminders.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast("Tap Add All in Calendar")}
+function remCard(){const r=settings.remind||{am:"07:00",pm:"21:00"};return'<div class="card" id="remCard"><h3>Reminders</h3><p class="tiny" style="margin:0 0 10px">Adds two daily reminders to your iPhone Calendar.</p><label class="remrow" for="remAm"><span>Morning 15</span><input id="remAm" name="remAm" type="time" value="'+r.am+'" autocomplete="off"></label><label class="remrow" for="remPm"><span>Night 15</span><input id="remPm" name="remPm" type="time" value="'+r.pm+'" autocomplete="off"></label><button class="btn lime full" style="min-height:52px;margin-top:8px" onclick="L.remindGo()">Add Reminders to My Calendar</button><p class="tiny" style="margin:8px 2px 0">To change the times later, delete the old reminders in Calendar, pick new times and tap again.</p></div>'}
+function addRem(){const el=document.getElementById("lifeSettings");if(el&&!document.getElementById("remCard"))el.insertAdjacentHTML("afterbegin",remCard())}
+new MutationObserver(()=>addRem()).observe(document.getElementById("lifeSettings")||document.body,{childList:true});addRem();
+Object.assign(window.L,{calMove,remindGo});
+const st=document.createElement("style");st.textContent="#streakChip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:14px 10px;margin-bottom:14px}.sc{text-align:center}.scn{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}.sc small{color:var(--muted);font-size:12px}#streakChip .ei{color:var(--lime)}.sumg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.sumg b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.sumg small{color:var(--muted);font-size:12px}#wkCal .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.calnav{min-width:44px;min-height:44px;border:0;background:#efeff3;border-radius:12px;font-size:22px;color:var(--ink)}.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.calh{font-size:12px;color:var(--muted);padding:4px 0}.calc{min-height:44px;border:0;border-radius:12px;background:transparent;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums;font-family:inherit}.calc.has{background:var(--lime);color:#fff;font-weight:700}.calc.today{box-shadow:inset 0 0 0 2px var(--lime)}.remrow{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid #ececf0;font-weight:600}.remrow span{text-transform:none;font-size:16px;letter-spacing:0;color:var(--ink);white-space:nowrap}.remrow input{font-size:17px;min-height:44px;border:1px solid #e6e6eb;border-radius:10px;padding:0 10px;background:#fff}";document.head.appendChild(st);
+try{renderHome()}catch(e){}
+})();
