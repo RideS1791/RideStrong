@@ -565,7 +565,7 @@ try{renderHome()}catch(e){}
 
 /* ---------- CT block on Workouts and Today ---------- */
 (function(){
-const CT=[["w_ct_morning","CT Morning"],["w_ct_back","CT Back Stretch"],["w_ct_db","CT Dumbbell 15"],["w_ct_cycle","CT Abs and Cycling"],["w_ct_knee","CT Knee and Stretch"],["w_ct_night","CT Night"]];
+const CT=[["w_ct_morning","CT Morning"],["w_ct_back","CT Back Stretch"],["w_ct_db","CT Dumbbells"],["w_ct_cycle","CT Abs and Cycling"],["w_ct_knee","CT Knee and Stretch"],["w_ct_night","CT Night"]];
 function block(id){const t=new Date().toDateString();return'<div id="'+id+'" class="ctblock"><div class="section-head"><h2>CT</h2><span class="tiny">My workouts · about 30 min</span></div><div class="mnrow">'+CT.map(([w,n])=>{const d=sessions.some(s=>!s.legacy&&s.src===w&&new Date(s.date).toDateString()===t);return'<button class="mntile" onclick="previewWorkout(\''+w+'\')"><img src="'+GIF(heroEx(w))+'" alt=""><div><b>'+n+'</b><small>'+(d?"Done today ✓":"About "+estMins(resolve(w))+" min")+'</small></div></button>'}).join("")+'</div></div>'}
 const _rt5=renderTrain;window.renderTrain=renderTrain=function(){_rt5();const e=document.getElementById("ctTrain");if(e)e.remove();const a=document.getElementById("progTrain")||document.getElementById("oneCard");if(a)a.insertAdjacentHTML("beforebegin",block("ctTrain"))};
 const ROT=[null,["w_ct_knee","Knee strength"],["w_ct_cycle","Cycling strength and abs"],["w_back","Back care"],["w_ct_knee","Knee strength"],["w_ct_cycle","Cycling strength and abs"],["w_back","Back care"]];
