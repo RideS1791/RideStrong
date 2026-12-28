@@ -221,3 +221,8 @@ const t=document.getElementById("lifeSettings");if(t)new MutationObserver(add).o
 (function(){const st=document.createElement("style");st.textContent=".bodymap{height:min(460px,56vh)!important;width:auto!important;max-width:100%;display:block;margin:0 auto}.bodymap .mn{fill:#e3e7ee}.bodymap .mz{fill:#c4ccd8;stroke:transparent;stroke-width:10;cursor:pointer;transition:fill .15s}.bodymap .mz.on{fill:#1E7BE6}.bodymap .mzg:active .mz{fill:#8fb8ee}";document.head.appendChild(st)})();
 
 (function(){const st=document.createElement("style");st.textContent=".plimg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;background:#dff0fb;border-radius:22px 22px 0 0}.plimg3 img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:#d7ecfa;display:block}.plcard .plimg{display:none}.pldesc{margin:4px 0 10px;color:var(--muted);font-size:14px;line-height:1.35;font-weight:500}";document.head.appendChild(st)})();
+
+/* force update button in Settings */
+(function(){async function hard(){try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k)}catch(e){}location.replace(location.pathname+"?v="+Date.now())}
+function add(){const el=document.getElementById("lifeSettings");if(el&&!document.getElementById("updBtn"))el.insertAdjacentHTML("beforeend",'<button id="updBtn" class="btn light full" style="min-height:52px;margin-top:10px" onclick="FJupd()">Check for updates</button><p class="tiny" style="margin:6px 4px 0;text-align:center">Version 60</p>')}
+window.FJupd=hard;const t=document.getElementById("lifeSettings");if(t)new MutationObserver(add).observe(t,{childList:true});add()})();
