@@ -217,3 +217,7 @@ document.body.dataset.page="home";const t=$("pgTitle");if(t)t.textContent="Today
 document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.page==="home"));
 try{renderHome()}catch(e){}
 })();
+
+/* picture credit */
+(function(){function add(){const el=document.getElementById("lifeSettings");if(el&&!document.getElementById("repCredit"))el.insertAdjacentHTML("beforeend",'<p id="repCredit" class="tiny" style="margin:14px 4px;text-align:center">Exercise data by <a href="https://repdb.co" rel="nofollow" target="_blank">RepDB (repdb.co)</a></p>')}
+const t=document.getElementById("lifeSettings");if(t)new MutationObserver(add).observe(t,{childList:true});add()})();
