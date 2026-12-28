@@ -1257,7 +1257,7 @@ const BUNDLED=new Set(["Arm_Circles", "Bent-Arm_Dumbbell_Pullover", "Bodyweight_
 async function init(){migrate();if(!settings.planStart)settings.planStart=monday(new Date()).toISOString();renderSettings();
  try{const r=await fetch("data/exercises.json");EX=await r.json();Object.values(EDB.extra).forEach(e=>EX.push(e));EX.forEach(e=>EXMAP[e.id]=e);EX=EX.filter(e=>REP.has(e.id))}catch(e){toast("Couldn't load the exercise library. Check your connection.")}
  renderHome();renderTrain();if(active)renderBanner();if(!settings.setupDone)openSetup(true)}
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded&&!(typeof G!=="undefined"&&G&&G.open)){reloaded=true;location.reload()}});window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{}))}
 window.addEventListener("DOMContentLoaded",init);
 </script>
 <script src="life.js"></script>
