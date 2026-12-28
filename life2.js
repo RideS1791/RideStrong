@@ -224,5 +224,5 @@ const t=document.getElementById("lifeSettings");if(t)new MutationObserver(add).o
 
 /* force update button in Settings */
 (function(){async function hard(){try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k)}catch(e){}location.replace(location.pathname+"?v="+Date.now())}
-function add(){const el=document.getElementById("lifeSettings");if(el&&!document.getElementById("updBtn"))el.insertAdjacentHTML("beforeend",'<button id="updBtn" class="btn light full" style="min-height:52px;margin-top:10px" onclick="FJupd()">Check for updates</button><p class="tiny" style="margin:6px 4px 0;text-align:center">Version 63</p>')}
+function add(){const el=document.getElementById("lifeSettings");if(el&&!document.getElementById("updBtn"))el.insertAdjacentHTML("beforeend",'<button id="updBtn" class="btn light full" style="min-height:52px;margin-top:10px" onclick="FJupd()">Check for updates</button><p class="tiny" style="margin:6px 4px 0;text-align:center">Version 64</p>')}
 window.FJupd=hard;const t=document.getElementById("lifeSettings");if(t)new MutationObserver(add).observe(t,{childList:true});add()})();

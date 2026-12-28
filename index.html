@@ -605,7 +605,7 @@ const CATS={ct:"CT",daily:"Morning and night",complete:"Complete",legs:"Legs",po
 /* item: id, t (weight|reps|time), b/i/a = [sets,target] for beginner/intermediate/advanced,
    lv:{b:id,a:id} swaps the exercise at that level, bw: swap when you only have bodyweight (bwt = its type), why: what it does for your riding */
 const W={
- w_legs:{name:"Leg Strength",cat:"legs",rest:90,max:5,desc:"Squats, lunges and deadlifts for strong legs and glutes, finished with core. Changes each time.",why:"Big compound moves build strength through the whole lower body, and the core finisher ties it together.",items:[
+ w_legs:{name:"Leg Strength",cat:"legs",rest:30,max:5,desc:"Squats, lunges and deadlifts for strong legs and glutes, finished with core. Changes each time.",why:"Big compound moves build strength through the whole lower body, and the core finisher ties it together.",items:[
   {id:"Goblet_Squat",alt:["edb_dumbbell_squat"],t:"weight",b:[2,10],i:[3,8],a:[4,6],bw:"rep_bodyweight_squat",bwt:"reps"},
   {id:"Split_Squat_with_Dumbbells",t:"weight",b:[2,8],i:[3,8],a:[4,6],lv:{b:"Split_Squats"},bw:"Split_Squats",bwt:"reps"},
   {id:"Kettlebell_One-Legged_Deadlift",t:"weight",b:[2,10],i:[3,8],a:[4,8],lv:{b:"Stiff-Legged_Dumbbell_Deadlift"},bw:"Kettlebell_One-Legged_Deadlift",bwt:"reps"},
@@ -613,7 +613,7 @@ const W={
   {id:"Standing_Dumbbell_Calf_Raise",t:"weight",b:[2,12],i:[3,15],a:[3,15],bw:"Standing_Dumbbell_Calf_Raise",bwt:"reps"},
   {id:"Side_Bridge",t:"time",b:[2,20],i:[2,30],a:[3,40],core:1},
   {id:"Dead_Bug",alt:["edb_heel_touches"],t:"reps",b:[2,8],i:[3,10],a:[3,12],core:1,why:"Core finisher: deep abs that stop you rocking when you push hard."}]},
- w_single:{name:"Legs and Core",cat:"legs",rest:75,max:5,desc:"One leg at a time for strength and balance, then a core block.",why:"Single leg work fixes left and right imbalances and builds the hip muscles that protect your knees.",items:[
+ w_single:{name:"Legs and Core",cat:"legs",rest:30,max:5,desc:"One leg at a time for strength and balance, then a core block.",why:"Single leg work fixes left and right imbalances and builds the hip muscles that protect your knees.",items:[
   {id:"Dumbbell_Step_Ups",t:"weight",b:[2,8],i:[3,10],a:[4,8],bw:"Dumbbell_Step_Ups",bwt:"reps",why:"Control the way down as well as the way up."},
   {id:"Dumbbell_Rear_Lunge",t:"weight",b:[2,8],i:[3,8],a:[3,10],bw:"Dumbbell_Rear_Lunge",bwt:"reps",why:"Kind on the knees and great for glutes."},
   {id:"Kettlebell_One-Legged_Deadlift",t:"weight",b:[2,8],i:[3,8],a:[4,8],bw:"Kettlebell_One-Legged_Deadlift",bwt:"reps",why:"Hamstrings, glutes and balance."},
@@ -622,7 +622,7 @@ const W={
   {id:"Single_Leg_Glute_Bridge",t:"reps",b:[2,10],i:[3,12],a:[3,15],core:1},
   {id:"Superman",t:"reps",b:[2,8],i:[3,10],a:[3,12],core:1,why:"Core finisher: lower back strength for holding a low position."},
   {id:"Plank",t:"time",b:[2,20],i:[3,30],a:[3,45],core:1}]},
- w_power:{name:"Power",cat:"power",rest:120,max:5,desc:"Fast moves with full rest, no jumping. Push up hard, lower slowly.",why:"Training to move quickly builds power and keeps your legs springy.",items:[
+ w_power:{name:"Power",cat:"power",rest:30,max:5,desc:"Fast moves with full rest, no jumping. Push up hard, lower slowly.",why:"Training to move quickly builds power and keeps your legs springy.",items:[
   {id:"edb_dumbbell_squat",t:"weight",b:[2,8],i:[3,8],a:[3,8],bw:"rep_bodyweight_squat",bwt:"reps"},
   {id:"Vertical_Swing",t:"weight",b:[2,10],i:[3,12],a:[4,12],bw:"Butt_Lift_Bridge",bwt:"reps"},
   {id:"Dumbbell_Step_Ups",t:"weight",b:[2,6],i:[3,6],a:[3,8],bw:"Dumbbell_Step_Ups",bwt:"reps",why:"Light weight, drive up fast, lower slowly."},
@@ -630,7 +630,7 @@ const W={
   {id:"Mountain_Climbers",t:"time",b:[2,20],i:[3,30],a:[3,40]},
   {id:"rep_plank_knee_tuck",t:"reps",b:[2,8],i:[3,10],a:[3,12],core:1},
   {id:"Russian_Twist",t:"reps",b:[2,12],i:[3,16],a:[3,20],core:1}]},
- w_core:{name:"Core Strength",cat:"core",rest:40,max:6,desc:"Bridge, superman, boat, plank and side plank: a complete core session.",why:"A strong core protects your lower back and makes every other exercise stronger.",items:[
+ w_core:{name:"Core Strength",cat:"core",rest:30,max:6,desc:"Bridge, superman, boat, plank and side plank: a complete core session.",why:"A strong core protects your lower back and makes every other exercise stronger.",items:[
   {id:"Butt_Lift_Bridge",t:"reps",b:[2,10],i:[3,12],a:[3,15],why:"Bridge: glutes and lower back."},
   {id:"Superman",t:"reps",b:[2,8],i:[3,10],a:[3,12]},
   {id:"Reverse_Crunch",t:"reps",b:[2,8],i:[3,10],a:[3,12]},
@@ -660,7 +660,7 @@ const W={
   {id:"Side_Bridge",t:"time",b:[2,15],i:[2,20],a:[3,30]},
   {id:"Flutter_Kicks",alt:["edb_heel_touches"],t:"time",b:[2,20],i:[2,30],a:[3,30]},
   {id:"Superman",t:"reps",b:[2,8],i:[2,10],a:[3,12]}]},
- w_lean:{name:"Lean Upper Body",cat:"upper",rest:40,max:5,lean:1,desc:"12 to 15 reps, short rests, moderate weights. Tone without bulk.",why:"Higher reps and short rests build definition and endurance rather than size.",items:[
+ w_lean:{name:"Lean Upper Body",cat:"upper",rest:30,max:5,lean:1,desc:"12 to 15 reps, short rests, moderate weights. Tone without bulk.",why:"Higher reps and short rests build definition and endurance rather than size.",items:[
   {id:"edb_dumbbell_bent_over_row",alt:["One-Arm_Dumbbell_Row"],t:"weight",b:[2,12],i:[3,12],a:[3,15],bw:"Superman",bwt:"reps"},
   {id:"Pushups",t:"reps",b:[2,8],i:[3,12],a:[3,15],lv:{b:"edb_kneeling_push_up"},why:"Chest, shoulders and arms using your own bodyweight."},
   {id:"edb_dumbbell_lateral_raise",t:"weight",b:[2,12],i:[3,15],a:[3,15],bw:"rep_bear_plank_hold",bwt:"reps",why:"Light weights. Shoulders that look defined, not big."},
@@ -668,7 +668,7 @@ const W={
   {id:"edb_dumbbell_hammer_curl",t:"weight",b:[2,12],i:[3,12],a:[3,15],bw:"edb_chair_dip",bwt:"reps"},
   {id:"edb_dumbbell_triceps_kickback",alt:["edb_chair_dip"],t:"weight",b:[2,12],i:[3,12],a:[3,15],bw:"edb_chair_dip",bwt:"reps"},
   {id:"rep_bear_plank_hold",t:"time",b:[2,20],i:[3,30],a:[3,40],core:1}]},
- w_upcore:{name:"Upper Body and Core",cat:"upper",rest:60,max:5,desc:"Back, chest, shoulders and arms, finished with core.",why:"A balanced upper body session for strength and better posture.",items:[
+ w_upcore:{name:"Upper Body and Core",cat:"upper",rest:30,max:5,desc:"Back, chest, shoulders and arms, finished with core.",why:"A balanced upper body session for strength and better posture.",items:[
   {id:"One-Arm_Dumbbell_Row",alt:["edb_dumbbell_bent_over_row"],t:"weight",b:[2,10],i:[3,10],a:[4,8],bw:"Superman",bwt:"reps"},
   {id:"Pushups",t:"reps",b:[2,8],i:[3,10],a:[4,12],lv:{b:"Incline_Push-Up"}},
   {id:"Dumbbell_Shoulder_Press",alt:["edb_dumbbell_arnold_press"],t:"weight",b:[2,10],i:[3,10],a:[3,8],bw:"Pushups",bwt:"reps"},
@@ -676,7 +676,7 @@ const W={
   {id:"Reverse_Flyes",t:"weight",b:[2,12],i:[3,12],a:[3,15],bw:"Superman",bwt:"reps",why:"Rear shoulders and upper back for posture."},
   {id:"rep_bear_plank_hold",alt:["Dead_Bug"],t:"time",b:[2,20],i:[3,30],a:[3,40],core:1},
   {id:"Side_Bridge",t:"time",b:[2,15],i:[2,25],a:[3,35],core:1}]},
- w_upper:{name:"Posture",cat:"upper",rest:45,max:5,lean:1,desc:"Light weights for the upper back and shoulders. Stand taller.",why:"Hours at a desk or on a phone pull the shoulders forward. This strengthens the muscles that hold you upright.",items:[
+ w_upper:{name:"Posture",cat:"upper",rest:30,max:5,lean:1,desc:"Light weights for the upper back and shoulders. Stand taller.",why:"Hours at a desk or on a phone pull the shoulders forward. This strengthens the muscles that hold you upright.",items:[
   {id:"edb_dumbbell_bent_over_row",t:"weight",b:[2,12],i:[3,12],a:[3,15],bw:"Superman",bwt:"reps"},
   {id:"Reverse_Flyes",t:"weight",b:[2,12],i:[3,15],a:[3,15],bw:"Superman",bwt:"reps"},
   {id:"rep_bird_dog",t:"reps",b:[2,10],i:[2,12],a:[3,12]},
@@ -712,7 +712,7 @@ const W={
   {id:"rep_knee_to_chest_stretch",t:"time",b:[2, 30],i:[2, 30],a:[2, 40]},
   {id:"rep_supine_spinal_twist",t:"time",b:[2, 45],i:[2, 45],a:[2, 45]},
   {id:"rep_seated_spinal_twist",t:"time",b:[2, 30],i:[2, 30],a:[2, 30]}]},
- w_ct_db:{name:"CT Dumbbells",cat:"ct",rest:20,max:40,desc:"Upper body with your dumbbells: arms, shoulders, chest and back, plus one squat.",why:"Builds your arms and upper body, and balances all the leg work from the bike.",items:[
+ w_ct_db:{name:"CT Dumbbells",cat:"ct",rest:30,max:40,desc:"Upper body with your dumbbells: arms, shoulders, chest and back, plus one squat.",why:"Builds your arms and upper body, and balances all the leg work from the bike.",items:[
   {id:"Goblet_Squat",t:"weight",b:[2,10],i:[2,12],a:[2,13],bw:"rep_bodyweight_squat",bwt:"reps"},
   {id:"rep_bicep_curl",t:"weight",b:[2,10],i:[2,12],a:[2,13],bw:"rep_wall_push_ups",bwt:"reps"},
   {id:"Dumbbell_Shoulder_Press",t:"weight",b:[2,10],i:[2,10],a:[2,13],bw:"Pushups",bwt:"reps"},
@@ -763,7 +763,7 @@ const W={
   {id:"Hamstring_Stretch",t:"time",b:[1,60],i:[1,60],a:[1,60]},
   {id:"edb_forward_reach",t:"time",b:[1,45],i:[1,45],a:[1,45]},
   {id:"edb_legs_up_wall",t:"time",b:[1,90],i:[1,90],a:[1,90]}]},
- w_total30:{name:"Complete 30",cat:"complete",rest:40,max:40,desc:"Everything in half an hour: loosen up, legs, push, pull, core and a stretch.",why:"Covers every part of your body in one session, ideal when time is short.",items:[
+ w_total30:{name:"Complete 30",cat:"complete",rest:30,max:40,desc:"Everything in half an hour: loosen up, legs, push, pull, core and a stretch.",why:"Covers every part of your body in one session, ideal when time is short.",items:[
   {id:"Cat_Stretch",t:"time",b:[1,30],i:[1,30],a:[1,30]},
   {id:"Worlds_Greatest_Stretch",t:"time",b:[1,30],i:[1,30],a:[1,30]},
   {id:"Goblet_Squat",t:"weight",b:[2,10],i:[3,10],a:[3,8],bw:"rep_bodyweight_squat",bwt:"reps"},
@@ -776,7 +776,7 @@ const W={
   {id:"Dead_Bug",t:"reps",b:[2,8],i:[2,10],a:[2,12]},
   {id:"Hamstring_Stretch",t:"time",b:[1,40],i:[1,40],a:[1,40]},
   {id:"Childs_Pose",t:"time",b:[1,45],i:[1,45],a:[1,45]}]},
- w_total45:{name:"Complete 45",cat:"complete",rest:45,max:40,desc:"A full session: mobility, strength for every muscle group, core, back care and stretching.",why:"The best all round workout when you have three quarters of an hour.",items:[
+ w_total45:{name:"Complete 45",cat:"complete",rest:30,max:40,desc:"A full session: mobility, strength for every muscle group, core, back care and stretching.",why:"The best all round workout when you have three quarters of an hour.",items:[
   {id:"Cat_Stretch",t:"time",b:[1,30],i:[1,30],a:[1,30]},
   {id:"Worlds_Greatest_Stretch",t:"time",b:[1,30],i:[1,30],a:[1,30]},
   {id:"rep_bird_dog",t:"reps",b:[1,12],i:[2,12],a:[2,15]},
@@ -795,7 +795,7 @@ const W={
   {id:"Kneeling_Hip_Flexor",t:"time",b:[1,40],i:[1,40],a:[1,40]},
   {id:"Hamstring_Stretch",t:"time",b:[1,40],i:[1,40],a:[1,40]},
   {id:"Childs_Pose",t:"time",b:[1,45],i:[1,45],a:[1,45]}]},
- w_total60:{name:"Complete 60",cat:"complete",rest:35,max:40,desc:"The full hour: mobility, legs, back, chest, shoulders, arms, core, back care and a long stretch.",why:"Everything the app covers in one complete session.",items:[
+ w_total60:{name:"Complete 60",cat:"complete",rest:30,max:40,desc:"The full hour: mobility, legs, back, chest, shoulders, arms, core, back care and a long stretch.",why:"Everything the app covers in one complete session.",items:[
   {id:"Cat_Stretch",t:"time",b:[1,30],i:[1,30],a:[1,30]},
   {id:"Worlds_Greatest_Stretch",t:"time",b:[1,30],i:[1,30],a:[1,30]},
   {id:"rep_bird_dog",t:"reps",b:[1,12],i:[2,12],a:[2,15]},
@@ -821,7 +821,7 @@ const W={
   {id:"Hamstring_Stretch",t:"time",b:[1,40],i:[1,40],a:[1,40]},
   {id:"Childs_Pose",t:"time",b:[1,45],i:[1,45],a:[1,45]},
   {id:"edb_legs_up_wall",t:"time",b:[1,60],i:[1,60],a:[1,60]}]},
- w_full:{name:"Full Body",cat:"full",rest:75,max:6,desc:"Everything in one session, with core to finish.",why:"Legs, back, shoulders and core in about 40 minutes.",items:[
+ w_full:{name:"Full Body",cat:"full",rest:30,max:6,desc:"Everything in one session, with core to finish.",why:"Legs, back, shoulders and core in about 40 minutes.",items:[
   {id:"Goblet_Squat",alt:["edb_dumbbell_squat"],t:"weight",b:[2,10],i:[3,8],a:[4,6],bw:"rep_bodyweight_squat",bwt:"reps"},
   {id:"Pushups",t:"reps",b:[2,8],i:[3,10],a:[3,12],lv:{b:"Incline_Push-Up"}},
   {id:"Kettlebell_One-Legged_Deadlift",t:"weight",b:[2,8],i:[3,8],a:[3,10],lv:{b:"Stiff-Legged_Dumbbell_Deadlift"},bw:"Kettlebell_One-Legged_Deadlift",bwt:"reps"},
@@ -839,7 +839,7 @@ const W={
   {id:"Mountain_Climbers",t:"time",b:[2,20],i:[3,30],a:[3,40]},
   {id:"rep_side_lunge",t:"reps",b:[2,12],i:[3,16],a:[3,20]},
   {id:"Plank",t:"time",b:[2,20],i:[3,30],a:[3,45]}]},
- w_bw:{name:"No Equipment",cat:"full",rest:45,max:6,desc:"Bodyweight only, for anywhere.",why:"Keeps your strength ticking over when you can't get to your weights.",items:[
+ w_bw:{name:"No Equipment",cat:"full",rest:30,max:6,desc:"Bodyweight only, for anywhere.",why:"Keeps your strength ticking over when you can't get to your weights.",items:[
   {id:"rep_bodyweight_squat",t:"reps",b:[2,12],i:[3,15],a:[3,20]},
   {id:"Pushups",t:"reps",b:[2,8],i:[3,10],a:[3,15],lv:{b:"edb_kneeling_push_up"}},
   {id:"Split_Squats",t:"reps",b:[2,8],i:[3,10],a:[3,12]},
@@ -965,10 +965,10 @@ function resolve(wid,level,opts){opts=opts||{};const w=W[wid],lv=level||settings
 
  const mx=w.max||out.length,core=out.filter(i=>i.core),main=out.filter(i=>!i.core);let keep;
  if(out.length<=mx)keep=out;else{const cN=Math.min(core.length,1),mN=mx-cN,off=(ver*mN)%Math.max(1,main.length),pick=[];for(let k=0;k<Math.min(mN,main.length);k++)pick.push(main[(off+k)%main.length]);pick.sort((x,y)=>main.indexOf(x)-main.indexOf(y));keep=pick.concat(core.slice(ver%Math.max(1,core.length)).concat(core).slice(0,cN))}
- keep.forEach(i=>{i.rest=Math.min(i.rest,w.cat==="legs"||w.cat==="power"?75:45);if(i.sets>3)i.sets=3;if((w.cat==="core"||w.lean||wid==="w_bw")&&lv!=="a")i.sets=Math.min(i.sets,2)});
+ keep.forEach(i=>{i.rest=Math.min(i.rest,30);if(i.sets>3)i.sets=3;if((w.cat==="core"||w.lean||wid==="w_bw")&&lv!=="a")i.sets=Math.min(i.sets,2)});
  return keep}
 function warmupItems(){return WARMUP.map(w=>({id:w.id,type:w.t,sets:1,target:w.n,rest:10,warm:true,why:""}))}
-function estMins(items){let s=0;items.forEach(i=>{const work=i.type==="time"?i.target:Math.max(20,i.target*3.5);s+=i.sets*(work+3)+Math.max(0,i.sets-1)*i.rest+30});return Math.max(5,Math.round(s/60))}
+function estMins(items){let s=0;items.forEach(i=>{const work=i.type==="time"?i.target:Math.max(15,i.target*2.5);s+=i.sets*(work+6)+Math.max(0,i.sets-1)*Math.min(30,i.rest)+Math.min(30,i.rest)});return Math.max(5,Math.round(s/60))}
 
 /* ============ NAVIGATION ============ */
 function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===p));const tp={plan:"home",library:"train",settings:"home"}[p]||p;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.page===tp));window.scrollTo(0,0);({home:renderHome,plan:renderPlan,train:renderTrain,library:renderLibrary,progress:renderProgress,settings:renderSettings}[p]||(()=>{}))()}
@@ -1185,12 +1185,12 @@ function gEditLoad(){const b=$("gEditBox"),l=$("gLoad");if(b){b.style.display="b
 function gStep(f,d){const p=pos(),it=active.items[p.ei],s=it.sets[p.si];let v=stepVal(it,p.si,f)+d;v=Math.max(0,Math.round(v*10)/10);s[f]=String(v);saveActive();const el=$("g"+f);if(el)el.textContent=v;if(f==="reps"&&G.w&&G.w.ready>0){G.w.total=G.w.left=workSecs(it,p.si)}}
 function gDone(){if(G.w&&G.w.int)clearInterval(G.w.int);G.w=null;const p=pos(),it=active.items[p.ei],s=it.sets[p.si];["kg","reps","secs"].forEach(f=>{if(s[f]===""){const v=stepVal(it,p.si,f);if(v!==""&&!(f==="kg"&&!v))s[f]=String(v)}});fillDefaults(it,p.si);s.done=true;saveActive();beep(1046,.08);const np=pos();
  if(!np){renderGuide();return}
- const rs=it.warm?0:(settings.rest==="auto"?it.rest:+settings.rest);
+ const rs=it.warm?0:Math.min(30,(settings.rest==="auto"?it.rest:+settings.rest));
  if(rs>0){G.phase="rest";G.rend=Date.now()+rs*1000;G.rleft=rs;G.rtotal=rs;const n=active.items[np.ei];vSay(["rest","next_up","ex:"+n.id])}else G.phase="work";renderGuide(G.phase==="work")}
 function gRemoveEx(){const p=pos();if(!p)return;if(!confirm("Remove "+exName(active.items[p.ei].id)+" from this workout?"))return;if(G.w&&G.w.int)clearInterval(G.w.int);G.w=null;active.items.splice(p.ei,1);saveActive();G.phase="work";renderGuide(true)}
 function gSkip(){if(G.w&&G.w.int)clearInterval(G.w.int);G.w=null;const p=pos();if(!p)return;const it=active.items[p.ei];it.sets.splice(p.si,1);if(!it.sets.length)active.items.splice(p.ei,1);saveActive();G.phase="work";renderGuide(true)}
 function gBack(){if(!active)return;if(G.w&&G.w.int)clearInterval(G.w.int);G.w=null;let last=null;active.items.forEach((it,ei)=>it.sets.forEach((s,si)=>{if(s.done)last={ei,si}}));if(!last)return;active.items[last.ei].sets[last.si].done=false;saveActive();G.phase="work";if(G.hold){clearInterval(G.hold.int);G.hold=null}renderGuide(true)}
-function workSecs(it,si){const t=it.type;if(t==="time")return Math.max(5,+stepVal(it,si,"secs")||30);return Math.max(20,Math.round((+stepVal(it,si,"reps")||10)*3.5))}
+function workSecs(it,si){const t=it.type;if(t==="time")return Math.max(5,+stepVal(it,si,"secs")||30);return Math.max(15,Math.round((+stepVal(it,si,"reps")||10)*2.5))}
 function setupWork(key,total,auto){if(G.w&&G.w.int)clearInterval(G.w.int);const now=Date.now(),RD=5;G.w={key:key,total:total,left:total,ready:RD,readyEnd:now+RD*1000,end:now+(RD+total)*1000,paused:false,pausedAt:0,auto:auto,int:null,lastShown:null,said:{}};vSay(["get_ready","ex:"+(active&&pos()?active.items[pos().ei].id:"")]);G.w.int=setInterval(workTick,200)}
 function workTick(){const w=G.w;if(!w||w.paused||G.phase!=="work"||!G.open)return;const C2=2*Math.PI*44,now=Date.now();
  const rd=Math.ceil((w.readyEnd-now)/1000);
