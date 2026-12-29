@@ -264,7 +264,7 @@ input,select,textarea{background:#efeff3;border-color:#efeff3;color:var(--ink)}
 .g-clock{width:112px;height:112px;position:relative;flex:none;cursor:pointer}.g-clock svg{width:100%;height:100%;transform:rotate(-90deg)}.g-clock>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.g-clock b{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}.g-clock small{font-size:8px;font-weight:900;letter-spacing:1px;color:var(--muted)}
 .g-steps2{display:flex;flex-direction:column;gap:8px}
 .stepper.sm{padding:6px}.stepper.sm button{width:34px;height:34px;font-size:18px}.stepper.sm div{min-width:52px}.stepper.sm b{font-size:20px}
-.g-hold{background:#efeff3;border-radius:18px;padding:12px 18px;text-align:center}.g-hold b{display:block;font-size:24px}.g-side{text-align:center;font-weight:800;font-size:20px;color:#1E7BE6;margin:6px 0 0}.g-hold small{font-size:10px;color:var(--muted);font-weight:900;letter-spacing:1px}
+.g-hold{background:#efeff3;border-radius:18px;padding:12px 18px;text-align:center}.g-hold b{display:block;font-size:24px}@keyframes holdp{0%{transform:scale(1) translateY(0)}100%{transform:scale(1.06) translateY(-2%)}}img.gif.holdp{animation:holdp 2.4s ease-in-out infinite alternate;transform-origin:50% 80%}img.gif.mir{scale:-1 1}@media (prefers-reduced-motion:reduce){img.gif.holdp{animation:none}}.g-side{text-align:center;font-weight:800;font-size:20px;color:#1E7BE6;margin:6px 0 0}.g-hold small{font-size:10px;color:var(--muted);font-weight:900;letter-spacing:1px}
 .g-how{flex:1;min-height:60px;overflow:auto;background:#efeff3;border-radius:16px;padding:10px 12px;margin-bottom:12px;font-size:13px;line-height:1.45;color:#3a3d48}.g-how b{font-size:10px;letter-spacing:1.2px;color:#1666C5}.g-how ol{margin:6px 0 0;padding-left:18px}.g-how li{margin-bottom:5px}
 .g-main.pulse{animation:pulse 1s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.03);box-shadow:0 0 0 8px rgba(255,59,79,.25)}}
 .g-links{margin-top:4px}
@@ -910,7 +910,8 @@ const saveSessions=()=>store.set("rs2Sessions",sessions),saveCustom=()=>store.se
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ============ HELPERS ============ */
-function media(id,cls,big,extra){const g=GIF(id);if(g)return'<img class="gif '+(cls||'')+(big?' big':'')+'" loading="lazy" src="'+g+'" alt="'+esc(exName(id))+'" onerror="this.onerror=null;this.classList.remove(\'gif\');this.src=\''+imgUrl(id)+'\'" '+(extra||'')+'>';return'<img class="photo '+(cls||'')+'" loading="lazy" src="'+imgUrl(id)+'" alt="" '+(extra||'')+'>'}
+const HOLDP=new Set(["Calf_Stretch_Hands_Against_Wall", "Cat_Stretch", "Chest_And_Front_Of_Shoulder_Stretch", "Childs_Pose", "Farmers_Walk", "Hamstring_Stretch", "IT_Band_and_Glute_Stretch", "Kneeling_Hip_Flexor", "Plank", "Quad_Stretch", "Side_Bridge", "edb_bar_hang", "edb_butterfly", "edb_cobra", "edb_forward_fold", "edb_forward_reach", "edb_legs_up_wall", "edb_neck_stretch", "edb_seated_hip", "edb_side_stretch", "edb_wall_sit_march", "rep_bear_plank_hold", "rep_knee_to_chest_stretch", "rep_puppy_pose", "rep_seated_spinal_twist", "rep_sphinx_pose", "rep_supine_spinal_twist", "rep_thread_the_needle"]);
+function media(id,cls,big,extra){const g=GIF(id);if(g)return'<img class="gif '+(cls||'')+(big?' big':'')+(HOLDP.has(id)?' holdp':'')+'" loading="lazy" src="'+g+'" alt="'+esc(exName(id))+'" onerror="this.onerror=null;this.classList.remove(\'gif\');this.src=\''+imgUrl(id)+'\'" '+(extra||'')+'>';return'<img class="photo '+(cls||'')+'" loading="lazy" src="'+imgUrl(id)+'" alt="" '+(extra||'')+'>'}
 function imgUrl(id,n){return (BUNDLED.has(id)?"img/":IMG_REMOTE)+encodeURIComponent(id)+"/"+(n||0)+".jpg"}
 function tidy(n){return n.replace(/ - /g,", ").replace(/-/g," ").replace(/\s+/g," ").trim()}
 function ex(id){const e=EXMAP[id]||EDB.extra[id]||{id:id,n:id.replace(/_/g," "),eq:"none",pm:[],sm:[],ins:[],img:2,cat:""};return e}
@@ -1204,7 +1205,7 @@ function workTick(){const w=G.w;if(!w||w.paused||G.phase!=="work"||!G.open)retur
    else if(w.total>=30&&w.left===10&&!w.said.t){w.said.t=1;vSay(["ten_left"])}
    else if(w.left<=3&&w.left>0){tick();if(settings.voice)vSay(["n"+w.left])}}
   if(w.left===0){tick(1);gDone();return}}
- const c=$("gClock"),a=$("gArc");if(c&&w.side){let sl=$("gSide");if(!sl){sl=document.createElement("div");sl.id="gSide";sl.className="g-side";c.parentNode.parentNode.insertBefore(sl,c.parentNode.nextSibling)}const el=w.total-w.left;sl.textContent=w.ready>0?"Left side first":el<w.side?"Left side":el<w.side+5?"Switch sides":"Right side"}if(c){c.textContent=w.ready>0?w.ready:fmtTime(w.left);c.className=w.ready>0?"ready":""}if(a)a.setAttribute("stroke-dasharray",(C2*(w.ready>0?1:w.left/w.total)).toFixed(1)+" "+C2.toFixed(1))}
+ const c=$("gClock"),a=$("gArc");if(c&&w.side){let sl=$("gSide");if(!sl){sl=document.createElement("div");sl.id="gSide";sl.className="g-side";c.parentNode.parentNode.insertBefore(sl,c.parentNode.nextSibling)}const el=w.total-w.left;sl.textContent=w.ready>0?"Left side first":el<w.side?"Left side":el<w.side+5?"Switch sides":"Right side";const gi=document.querySelector("#guide img.bigfig");if(gi)gi.classList.toggle("mir",w.ready<=0&&el>=w.side+3)}if(c){c.textContent=w.ready>0?w.ready:fmtTime(w.left);c.className=w.ready>0?"ready":""}if(a)a.setAttribute("stroke-dasharray",(C2*(w.ready>0?1:w.left/w.total)).toFixed(1)+" "+C2.toFixed(1))}
 function gToggle(){const w=G.w;if(!w)return;const now=Date.now();if(!w.paused){w.paused=true;w.pausedAt=now}else{const d=now-w.pausedAt;w.readyEnd+=d;w.end+=d;w.paused=false}const c=document.querySelector(".g-clock");if(c)c.classList.toggle("paused",w.paused)}
 
 
@@ -1274,6 +1275,6 @@ async function init(){migrate();if(!settings.planStart)settings.planStart=monday
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded&&!(typeof G!=="undefined"&&G&&G.open)){reloaded=true;location.reload()}});window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{}))}
 window.addEventListener("DOMContentLoaded",init);
 </script>
-<script src="life.js?v=67"></script>
-<script src="life2.js?v=67"></script>
+<script src="life.js?v=68"></script>
+<script src="life2.js?v=68"></script>
 </body></html>
