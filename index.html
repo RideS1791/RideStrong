@@ -1275,6 +1275,6 @@ async function init(){migrate();if(!settings.planStart)settings.planStart=monday
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded&&!(typeof G!=="undefined"&&G&&G.open)){reloaded=true;location.reload()}});window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{}))}
 window.addEventListener("DOMContentLoaded",init);
 </script>
-<script src="life.js?v=68"></script>
-<script src="life2.js?v=68"></script>
+<script src="life.js?v=69"></script>
+<script src="life2.js?v=69"></script>
 </body></html>

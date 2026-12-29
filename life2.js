@@ -228,7 +228,29 @@ const t=document.getElementById("lifeSettings");if(t)new MutationObserver(add).o
 
 /* force update button in Settings */
 (function(){async function hard(){try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k);for(const u of ["./","./index.html","./life.js","./life2.js","./sw.js"])await fetch(u,{cache:"reload"}).catch(()=>{})}catch(e){}location.replace(location.pathname+"?v="+Date.now())}
-function add(){const el=document.getElementById("lifeSettings");if(el&&!document.getElementById("updBtn"))el.insertAdjacentHTML("beforeend",'<button id="updBtn" class="btn light full" style="min-height:52px;margin-top:10px" onclick="FJupd()">Check for updates</button><p class="tiny" style="margin:6px 4px 0;text-align:center">Version 68</p>')}
+function add(){const el=document.getElementById("lifeSettings");if(el&&!document.getElementById("updBtn"))el.insertAdjacentHTML("beforeend",'<button id="updBtn" class="btn light full" style="min-height:52px;margin-top:10px" onclick="FJupd()">Check for updates</button><p class="tiny" style="margin:6px 4px 0;text-align:center">Version 69</p>')}
 window.FJupd=hard;const t=document.getElementById("lifeSettings");if(t)new MutationObserver(add).observe(t,{childList:true});add()})();
 
 (function(){const st=document.createElement("style");st.textContent=".pldw{background:#fff;border-radius:18px;box-shadow:0 2px 10px rgba(20,40,80,.07);margin:0 0 12px;overflow:hidden}.pldh{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:12px 14px;border:0;background:#eef5fd;font-family:inherit;color:var(--ink);text-align:left}.pldh b{font-size:17px}.pldh small{color:#1E7BE6;font-weight:600;font-size:13px}.pldx{display:flex;align-items:center;gap:12px;padding:8px 14px;border-top:1px solid #f0f2f5}.pldx img{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:none}.pldx span{flex:1;font-weight:600;font-size:15px}.pldx small{color:var(--muted);font-size:13px;white-space:nowrap}";document.head.appendChild(st)})();
+
+/* phone voice: strong British voice from the iPhone, falls back to the recorded clips */
+(function(){if(!("speechSynthesis" in window))return;const SS=window.speechSynthesis;
+const TXT={get_ready:"Get ready",go:"Go!",rest:"Rest",next_up:"Next up",halfway:"Halfway",ten_left:"Ten seconds left",n1:"One",n2:"Two",n3:"Three",complete:"Workout complete. Well done.",switch_sides:"Switch sides",in:"Breathe in",out:"Breathe out",hold:"Hold"};
+const PREF=["Arthur","Daniel","Oliver","Malcolm","Jamie","George","Rishi"];
+function voices(){return SS.getVoices().filter(v=>/^en[-_]GB/i.test(v.lang))}
+function pick(){const vs=voices();if(!vs.length)return null;const want=settings.ttsVoice;if(want){const v=vs.find(x=>x.voiceURI===want);if(v)return v}
+ const score=v=>{let s=0;const i=PREF.findIndex(n=>v.name.indexOf(n)>=0);if(i>=0)s+=50-i*3;if(/premium/i.test(v.voiceURI+v.name))s+=30;if(/enhanced/i.test(v.voiceURI+v.name))s+=20;return s};
+ return vs.slice().sort((a,b)=>score(b)-score(a))[0]}
+window.FJvoices=()=>voices().map(v=>({uri:v.voiceURI,name:v.name}));
+const orig=window.vSay;
+window.vSay=vSay=function(keys){if(!settings.voice)return;const v=settings.ttsOff?null:pick();if(!v){return orig(keys)}
+ const parts=keys.filter(k=>k&&k!=="ex:").map(k=>k.slice(0,3)==="ex:"?exName(k.slice(3)):(TXT[k]||""));if(!parts.length)return;
+ try{SS.cancel();const u=new SpeechSynthesisUtterance(parts.join(". "));try{u.voice=v}catch(x){}u.lang=v.lang;u._vn=v.name;u.rate=keys.length===1&&/^n\d$/.test(keys[0])?1.1:1.0;u.pitch=0.85;u.volume=1;SS.speak(u)}catch(e){orig(keys)}};
+const ul=window.unlockAudio;if(ul)window.unlockAudio=unlockAudio=function(){ul();try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;SS.speak(u)}catch(e){}};
+try{SS.getVoices();SS.onvoiceschanged=()=>{}}catch(e){}
+/* voice picker in Settings */
+function add(){const el=document.getElementById("lifeSettings");if(!el||document.getElementById("vcCard"))return;const vs=voices();if(!vs.length)return;const cur=(pick()||{}).voiceURI;
+ el.insertAdjacentHTML("beforeend",'<div id="vcCard" class="card" style="margin-top:12px"><h3 style="margin:0 0 8px">Coach voice</h3><select id="vcSel" style="width:100%;min-height:48px;font-size:16px;border-radius:12px;padding:0 10px">'+vs.map(v=>'<option value="'+esc(v.voiceURI)+'"'+(v.voiceURI===cur?' selected':'')+'>'+esc(v.name)+'</option>').join("")+'</select><button class="btn light full" style="min-height:48px;margin-top:8px" onclick="FJvoiceTest()">Play a test</button><p class="tiny" style="margin:8px 2px 0">For a fuller voice, download one in iPhone Settings, Accessibility, Spoken Content, Voices, English (UK), for example Arthur or Daniel (Enhanced).</p></div>');
+ document.getElementById("vcSel").onchange=e=>{settings.ttsVoice=e.target.value;try{saveSettings()}catch(x){localStorage.setItem("rs2Settings",JSON.stringify(settings))}}}
+window.FJvoiceTest=()=>{const s=settings.voice;settings.voice=true;vSay(["get_ready","ex:rep_box_squat","n3"]);settings.voice=s};
+const t=document.getElementById("lifeSettings");if(t)new MutationObserver(add).observe(t,{childList:true});add();setTimeout(add,1500)})();
